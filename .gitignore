@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Build files (for PyInstaller)
+build/
+dist/
+*.spec
+
+# IDEs
+.vscode/
+.idea/
