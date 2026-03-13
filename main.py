@@ -2,11 +2,6 @@
 ================================================================================
 Project: RAW Converter (Stand-alone GUI)
 ================================================================================
-
-Changelog / Notes (Track required changes here):
-- [TODO] Note any future changes to header settings or hardcoded addresses here.
-
-================================================================================
 """
 
 import sys
@@ -241,6 +236,18 @@ class App(_BaseClass):
                 font=FONT_UI, anchor="w",
             )
             cb.grid(row=row, sticky="w", pady=1)
+        
+        tk.Frame(frame, bg=BORDER, height=1).grid(row=14, column=0, sticky="ew", pady=12)
+
+        label("Color Space", 15)
+        self._colorspace_var = tk.StringVar(self, value="srgb")
+        ttk.Combobox(
+            frame,
+            textvariable=self._colorspace_var,
+            values=["srgb", "adobe", "wide", "prophoto"],
+            state="readonly",
+            width=10,
+        ).grid(row=16, column=0, sticky="w")
 
     def _build_bottom(self):
         bottom = tk.Frame(self, bg=BG)
@@ -377,6 +384,7 @@ class App(_BaseClass):
             use_camera_wb=self._camera_wb.get(),
             half_size=self._half_size.get(),
             overwrite=self._overwrite.get(),
+            color_space=self._colorspace_var.get(),
         )
 
     def _start_convert(self):

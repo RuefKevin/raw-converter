@@ -38,6 +38,7 @@ def convert_file(
     use_camera_wb: bool = True,     # Use camera white balance
     auto_bright: bool = True,       # Auto brightness adjustment
     half_size: bool = False,        # Output at half resolution (faster)
+    color_space: str = "srgb",
 ) -> dict:
     """
     Converts a single RAW file.
@@ -64,11 +65,18 @@ def convert_file(
         print(f"  ->  {input_path.name} ... ", end="", flush=True)
 
         with rawpy.imread(str(input_path)) as raw:
+            color_map = {
+                "srgb":     rawpy.ColorSpace.sRGB,        # type: ignore
+                "adobe":    rawpy.ColorSpace.Adobe,       # type: ignore
+                "wide":     rawpy.ColorSpace.Wide,        # type: ignore
+                "prophoto": rawpy.ColorSpace.ProPhoto,    # type: ignore
+            }
             rgb_array = raw.postprocess(
                 use_camera_wb=use_camera_wb,
                 no_auto_bright=not auto_bright,
                 output_bps=8,
                 half_size=half_size,
+                output_color=color_map.get(color_space, rawpy.ColorSpace.sRGB),  # type: ignore
             )
 
         img = Image.fromarray(rgb_array)
